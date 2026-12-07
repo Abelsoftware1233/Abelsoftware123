@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
-  <title data-en="Downloads Games · Abelsoftware123" data-nl="Downloads Games · Abelsoftware123">Downloads Games · Abelsoftware123</title>
+  <title>Downloads Games · Abelsoftware123</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
     /* ===== RESET & BASE ===== */
@@ -36,14 +36,18 @@
     }
 
     /* ===== LANGUAGE SWITCH ===== */
-    .lang-switch { display: flex; gap: 0.4rem; }
-    .lang-btn {
-      background: rgba(255, 255, 255, 0.03); color: #b0c8dd; border: 1px solid rgba(0, 242, 255, 0.25);
-      padding: 0.45rem 1rem; border-radius: 30px; font-size: 0.8rem; font-weight: 600;
-      cursor: pointer; transition: 0.2s; backdrop-filter: blur(2px);
+    .lang-switch {
+      display: flex; gap: 0.3rem; padding: 0.3rem;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(0, 242, 255, 0.25);
+      border-radius: 40px;
     }
-    .lang-btn:hover { border-color: #00f2ff; color: #fff; }
-    .lang-btn.active { background: rgba(0, 242, 255, 0.18); border-color: #00f2ff; color: #fff; box-shadow: 0 0 12px rgba(0, 242, 255, 0.35); }
+    .lang-btn {
+      background: transparent; border: 1px solid transparent; color: #b0c8dd;
+      padding: 0.35rem 0.9rem; border-radius: 40px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 0.35rem;
+    }
+    .lang-btn:hover { color: #fff; border-color: #00f2ff66; }
+    .lang-btn.active { background: #00f2ff; color: #0b0d10; }
 
     /* ===== NAVIGATION ===== */
     .main-nav { margin: 1.2rem 0 2rem; }
@@ -94,6 +98,22 @@
     .cta-btn:hover { transform: scale(1.05); box-shadow: 0 6px 25px rgba(0, 242, 255, 0.6); color: #000; }
     .btn-group { display: flex; gap: 0.5rem; flex-direction: column; }
 
+    /* ===== APP DOWNLOAD LINKS (Terabox / Dropbox) ===== */
+    .app-get {
+      margin-bottom: 1.2rem; padding: 0.9rem 1rem; border-radius: 1.2rem;
+      background: rgba(0, 0, 0, 0.25); border: 1px dashed rgba(0, 242, 255, 0.3);
+    }
+    .app-get-title { font-size: 0.8rem; font-weight: 600; color: #ffcf40; margin-bottom: 0.6rem; display: block; }
+    .app-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
+    .app-row:last-child { margin-bottom: 0; }
+    .app-name { font-size: 0.8rem; font-weight: 700; color: #eaeef2; min-width: 70px; display: flex; align-items: center; gap: 0.3rem; }
+    .store-link {
+      font-size: 0.72rem; color: #b0f0ff; text-decoration: none; padding: 0.25rem 0.7rem;
+      border: 1px solid #2a3344; border-radius: 20px; background: #12161f; transition: 0.2s;
+      display: inline-flex; align-items: center; gap: 0.3rem;
+    }
+    .store-link:hover { border-color: #00f2ff; color: #fff; }
+
     /* ===== CHAT WIDGET ===== */
     #chat-launcher {
       position: fixed; bottom: 1.5rem; right: 1.5rem; background: #00f2ff;
@@ -126,6 +146,11 @@
     #input-area { display: flex; padding: 0.6rem; background: #1a1f2a; border-top: 1px solid #2a3344; gap: 0.5rem; }
     #input-area input { flex: 1; padding: 0.5rem 0.8rem; border-radius: 30px; border: 1px solid #2a3344; background: #0b0d10; color: #eaeef2; outline: none; }
     #input-area button { background: #00f2ff; border: none; border-radius: 30px; padding: 0.5rem 1rem; color: #0b0d10; font-weight: bold; cursor: pointer; }
+
+    @media (max-width: 480px) {
+      .page-wrapper { padding: 1.2rem 1rem 2rem; border-radius: 1.6rem; }
+      #chat-container { width: calc(100vw - 32px); right: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -134,11 +159,11 @@
   <div class="top-bar">
     <div class="brand-group">
       <i class="fas fa-gamepad brand-icon"></i>
-      <span class="brand-title">Downloads Games</span>
+      <span class="brand-title" data-en="Downloads Games" data-nl="Games Downloads">Downloads Games</span>
     </div>
-    <div class="lang-switch">
-      <button class="lang-btn active" data-lang="en" onclick="setLang('en')">🇬🇧 EN</button>
-      <button class="lang-btn" data-lang="nl" onclick="setLang('nl')">🇳🇱 NL</button>
+    <div class="lang-switch" role="group" aria-label="Language / Taal">
+      <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">🇬🇧 EN</button>
+      <button class="lang-btn" data-lang="nl" onclick="setLanguage('nl')">🇳🇱 NL</button>
     </div>
   </div>
 
@@ -147,7 +172,7 @@
       <li><a href="payments.html" data-en="Payments" data-nl="Betalingen">Payments</a></li>
       <li><a href="emulator.html" data-en="Mobile Games Emulator" data-nl="Mobiele Games Emulator">Mobile Games Emulator</a></li>
       <li><a href="profiel.html" data-en="My Profile" data-nl="Mijn Profiel">My Profile</a></li>
-      <li><a href="profiel-games.html" class="active" data-en="Downloads Games" data-nl="Downloads Games">Downloads Games</a></li>
+      <li><a href="profiel-games.html" class="active" data-en="Downloads Games" data-nl="Games Downloads">Downloads Games</a></li>
     </ul>
   </nav>
 
@@ -156,21 +181,42 @@
       <i class="fas fa-download"></i>
       <h2 data-en="Available Game Downloads" data-nl="Beschikbare Game Downloads">Available Game Downloads</h2>
     </div>
-    <p data-en="Download our newest Games and Apps directly below. PC Games do not require installation to play. Make sure you have Terabox or Dropbox installed for mobile downloads." data-nl="Download hieronder onze nieuwste Games en Apps. PC-games hebben geen installatie nodig om te spelen. Zorg dat je Terabox of Dropbox geïnstalleerd hebt voor mobiele downloads.">Download our newest Games and Apps directly below. PC Games do not require installation to play. Make sure you have Terabox or Dropbox installed for mobile downloads.</p>
+    <p data-en="Download our newest Games and Apps below. PC games need no installation to play. Make sure you have Terabox or Dropbox installed for mobile downloads."
+       data-nl="Download hieronder onze nieuwste Games en Apps. PC-games hebben geen installatie nodig om te spelen. Zorg dat je Terabox of Dropbox geïnstalleerd hebt voor mobiele downloads.">Download our newest Games and Apps below. PC games need no installation to play. Make sure you have Terabox or Dropbox installed for mobile downloads.</p>
   </div>
 
   <div class="page-grid">
 
+    <!-- ===== EERSTE ADVERTENTIE: TERABOX / DROPBOX ===== -->
     <div class="card">
       <span class="badge-role gold"><i class="fas fa-rocket"></i> MAIN HUB</span>
       <div class="card-header">
         <i class="fas fa-desktop"></i>
-        <h2>Abel Game Launcher</h2>
+        <h2 data-en="Download Terabox or Dropbox to download the game via app."
+            data-nl="Download Terabox of Dropbox om de game via de app te downloaden.">Download Terabox or Dropbox to download the game via app.</h2>
       </div>
-      <p data-en="With the Abel Game Launcher you have access to all our games in one place. Thank you for your purchase. Your download buttons are now unlocked. For PC games only: click download and play instantly, no installation needed (Windows/Apple/Android/Chromebook)." data-nl="Met de Abel Game Launcher heb je toegang tot al onze games op één plek. Bedankt voor je aankoop. Jouw downloadknoppen zijn nu ontgrendeld. Alleen PC-games: klik op download en speel direct zonder installatie (Windows/Apple/Android/Chromebook).">With the Abel Game Launcher you have access to all our games in one place. Thank you for your purchase. Your download buttons are now unlocked. For PC games only: click download and play instantly, no installation needed (Windows/Apple/Android/Chromebook).</p>
+      <p data-en="With the Abel Game Launcher you get access to all our games in one place. Thank you for your purchase. Your download buttons are now unlocked. PC games only: click download and play instantly without installation (Windows/Apple/Android/Chromebook)."
+         data-nl="Met de Abel Game Launcher heb je toegang tot al onze games op één plek. Bedankt voor je aankoop. Jouw downloadknoppen zijn nu ontgrendeld. Alleen PC-games: klik op download en speel direct zonder installatie (Windows/Apple/Android/Chromebook).">With the Abel Game Launcher you get access to all our games in one place. Thank you for your purchase. Your download buttons are now unlocked. PC games only: click download and play instantly without installation (Windows/Apple/Android/Chromebook).</p>
+
+      <div class="app-get">
+        <span class="app-get-title" data-en="Step 1 · Get the app first:" data-nl="Stap 1 · Installeer eerst de app:">Step 1 · Get the app first:</span>
+        <div class="app-row">
+          <span class="app-name"><i class="fas fa-cloud"></i> TeraBox</span>
+          <a class="store-link" href="https://play.google.com/store/apps/details?id=com.dubox.drive" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Android</a>
+          <a class="store-link" href="https://apps.apple.com/app/id1509453185" target="_blank" rel="noopener"><i class="fab fa-apple"></i> iPhone</a>
+          <a class="store-link" href="https://www.terabox.com/" target="_blank" rel="noopener"><i class="fas fa-laptop"></i> PC</a>
+        </div>
+        <div class="app-row">
+          <span class="app-name"><i class="fab fa-dropbox"></i> Dropbox</span>
+          <a class="store-link" href="https://play.google.com/store/apps/details?id=com.dropbox.android" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Android</a>
+          <a class="store-link" href="https://apps.apple.com/app/id327630330" target="_blank" rel="noopener"><i class="fab fa-apple"></i> iPhone</a>
+          <a class="store-link" href="https://www.dropbox.com/install" target="_blank" rel="noopener"><i class="fas fa-laptop"></i> PC</a>
+        </div>
+      </div>
+
       <div class="btn-group">
-        <a href="https://terabox.com/s/your-link-here" class="cta-btn" target="_blank"><i class="fas fa-cloud-download-alt"></i> Download via Terabox</a>
-        <a href="https://www.dropbox.com/your-link-here" class="cta-btn" style="background: linear-gradient(145deg, #0061ff, #00a4ff); color: white;" target="_blank"><i class="fab fa-dropbox"></i> Download via Dropbox</a>
+        <a href="https://www.terabox.com/" class="cta-btn" target="_blank" rel="noopener"><i class="fas fa-cloud-download-alt"></i> <span data-en="Get the Terabox app" data-nl="Download de Terabox app">Get the Terabox app</span></a>
+        <a href="https://www.dropbox.com/install" class="cta-btn" style="background: linear-gradient(145deg, #0061ff, #00a4ff); color: white;" target="_blank" rel="noopener"><i class="fab fa-dropbox"></i> <span data-en="Get the Dropbox app" data-nl="Download de Dropbox app">Get the Dropbox app</span></a>
       </div>
     </div>
 
@@ -180,17 +226,18 @@
         <i class="fas fa-desktop"></i>
         <h2>Abel123 Game Launcher</h2>
       </div>
-      <p data-en="Access to all games with unlimited play hours." data-nl="Toegang tot alle games met onbeperkte speeluren.">Access to all games with unlimited play hours.</p>
-      <a href="https://1024terabox.com/s/1SRaE3KtvI6NIpDRMY3aWyA" class="cta-btn" download><i class="fas fa-download"></i> Download Launcher</a>
+      <p data-en="Access to all games with unlimited playing hours." data-nl="Toegang tot alle games met onbeperkte speeluren.">Access to all games with unlimited playing hours.</p>
+      <a href="https://1024terabox.com/s/1SRaE3KtvI6NIpDRMY3aWyA" class="cta-btn" download><i class="fas fa-download"></i> <span data-en="Download Launcher" data-nl="Launcher downloaden">Download Launcher</span></a>
     </div>
-    
+
     <div class="card">
       <span class="badge-role"><i class="fab fa-android"></i> ANDROID APP</span>
       <div class="card-header">
         <i class="fas fa-gamepad"></i>
         <h2>Super Abel123 Bros Maker</h2>
       </div>
-      <p data-en="Best Super Abel123 Bros Maker adventure game of the year. Build your own crazy adventure levels with many power ups and enemys what you want. Survive and win the adventure. Android App." data-nl="Beste Super Abel123 Bros Maker avonturengame van het jaar. Bouw je eigen levels met onbeperkt bouwstenen & vijanden en power ups. Overleef en win het avontuur. Android App.">Best Super Abel123 Bros adventure game of the year. Survive and win the adventure. Android App.</p>
+      <p data-en="Best Super Abel123 Bros Maker adventure game of the year. Build your own crazy adventure levels with lots of power-ups and enemies of your choice. Survive and win the adventure. Android App."
+         data-nl="Beste Super Abel123 Bros Maker avonturengame van het jaar. Bouw je eigen levels met onbeperkt bouwstenen, vijanden en power-ups. Overleef en win het avontuur. Android App.">Best Super Abel123 Bros Maker adventure game of the year. Build your own crazy adventure levels with lots of power-ups and enemies of your choice. Survive and win the adventure. Android App.</p>
       <a href="https://1024terabox.com/s/16xWOIMZJTOeRkixYD2IhVA" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -211,7 +258,7 @@
         <h2>Super Abel123 World 5</h2>
       </div>
       <p data-en="Best Super Abel123 World adventure game of the year. Survive and win the adventure. Android App." data-nl="Beste Super Abel123 World avonturengame van het jaar. Overleef en win het avontuur. Android App.">Best Super Abel123 World adventure game of the year. Survive and win the adventure. Android App.</p>
-      <a href="https://1024terabox.com/s/1Hc6uG2dydbd8Ee74p5xM3g" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
+      <a href="https://1024terabox.com/s/1p_DaDQsamKjPIAdekYPoMg" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
     <div class="card">
@@ -260,7 +307,7 @@
         <i class="fas fa-bomb"></i>
         <h2>Abel123 Demolition Game</h2>
       </div>
-      <p data-en="Best Demolition Game for young and old, blow up the building in a big adventure. Destroy and win the adventure. Android App." data-nl="Beste Demolition Game voor jong en oud, blaas het gebouw op in een groot avontuur. Vernietig en win het avontuur. Android App.">Best Demolition Game for young and old, blow up the building in a big adventure. Destroy and win the adventure. Android App.</p>
+      <p data-en="Best Demolition Game for young and old: blow up the building in a big adventure. Destroy and win the adventure. Android App." data-nl="Beste Demolition Game voor jong en oud, blaas het gebouw op in een groot avontuur. Vernietig en win het avontuur. Android App.">Best Demolition Game for young and old: blow up the building in a big adventure. Destroy and win the adventure. Android App.</p>
       <a href="https://1024terabox.com/s/1B9lcOnBRFJNBEAxnxZ53jQ" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -268,9 +315,9 @@
       <span class="badge-role"><i class="fab fa-android"></i> ANDROID APP</span>
       <div class="card-header">
         <i class="fas fa-tools"></i>
-        <h2>Mario 90&#x27;s Matrix Builder</h2>
+        <h2>Mario 90's Matrix Builder</h2>
       </div>
-      <p data-en="Best Mario 90&#x27;s-Builder-Matrix-Year 2030-Dimension Android Crazy Mario Game and Themes! Game of the year! Android App." data-nl="Beste WMWario 90&#x27;s-Builder-Matrix-Year 2030-Dimension Android Crazy Mario Game en Thema&#x27;s! Game van het jaar! Android App.">Best WMWario 90&#x27;s-Builder-Matrix-Year 2030-Dimension Android Crazy Mario Game and Themes! Game of the year! Android App.</p>
+      <p data-en="Best Mario 90's-Builder-Matrix-Year 2030-Dimension crazy Android Mario game and themes! Game of the year! Android App." data-nl="Beste Mario 90's-Builder-Matrix-Year 2030-Dimension Android Crazy Mario Game en Thema's! Game van het jaar! Android App.">Best Mario 90's-Builder-Matrix-Year 2030-Dimension crazy Android Mario game and themes! Game of the year! Android App.</p>
       <a href="https://1024terabox.com/s/1s-EN6K0KK5KF-um42FJKMA" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -280,7 +327,7 @@
         <i class="fas fa-rocket"></i>
         <h2>Mars Climb Spacer</h2>
       </div>
-      <p data-en="Drive the Mars Rover across Mars, don&#x27;t destroy your vehicle. Best racing game. Android App." data-nl="Rijd met de Mars Rover over Mars, vernietig je voertuig niet. Beste racegame. Android App.">Drive the Mars Rover across Mars, don&#x27;t destroy your vehicle. Best racing game. Android App.</p>
+      <p data-en="Drive the Mars Rover across Mars without wrecking your vehicle. Best racing game. Android App." data-nl="Rijd met de Mars Rover over Mars, vernietig je voertuig niet. Beste racegame. Android App.">Drive the Mars Rover across Mars without wrecking your vehicle. Best racing game. Android App.</p>
       <a href="https://1024terabox.com/s/11xzT_vBqleIWS4u1e1HXSQ" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -290,7 +337,7 @@
         <i class="fas fa-moon"></i>
         <h2>Moon Climb Spacer</h2>
       </div>
-      <p data-en="Drive the Moon Lander across the whole moon, don&#x27;t destroy your vehicle. Best racing game. Android App." data-nl="Rijd met de Moon Lander over de hele maan, vernietig je voertuig niet. Beste racegame. Android App.">Drive the Moon Lander across the whole moon, don&#x27;t destroy your vehicle. Best racing game. Android App.</p>
+      <p data-en="Drive the Moon Lander across the whole moon without wrecking your vehicle. Best racing game. Android App." data-nl="Rijd met de Moon Lander over de hele maan, vernietig je voertuig niet. Beste racegame. Android App.">Drive the Moon Lander across the whole moon without wrecking your vehicle. Best racing game. Android App.</p>
       <a href="https://1024terabox.com/s/1cqvtv-JCMrD34768eyiOhw" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -300,7 +347,7 @@
         <i class="fas fa-gamepad"></i>
         <h2>Mario &amp; Luigi 3D Happy World Online</h2>
       </div>
-      <p data-en="Best Mario World Online with Luigi, a 3D adventure game of the year 2026. PC and Laptop only." data-nl="Beste WMWario World Online met Luigi, een 3D avonturengame van het jaar 2026. Alleen voor PC en Laptop.">Best WMWario World Online with Luigi, a 3D adventure game of the year 2026. PC and Laptop only.</p>
+      <p data-en="Best Mario World Online with Luigi, a 3D adventure game of the year 2026. PC and Laptop only." data-nl="Beste Mario World Online met Luigi, een 3D avonturengame van het jaar 2026. Alleen voor PC en Laptop.">Best Mario World Online with Luigi, a 3D adventure game of the year 2026. PC and Laptop only.</p>
       <a href="https://ipodtouch0218.itch.io/nsmb-mariovsluigi" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -310,7 +357,7 @@
         <i class="fas fa-gamepad"></i>
         <h2>Mario Super M World</h2>
       </div>
-      <p data-en="Best Mario World 2026 adventure game of the year 2026! Crazy Mario Game and Themes with many worlds and maps. PC and Laptop only." data-nl="Beste WMWario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best WMWario World 2026 adventure game of the year 2026! Crazy Mario Game and Themes with many worlds and maps. PC and Laptop only.</p>
+      <p data-en="Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only." data-nl="Beste Mario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only.</p>
       <a href="https://www.smbgames.be/super-mario-for-snes.php" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -320,7 +367,7 @@
         <i class="fas fa-gamepad"></i>
         <h2>Mario New Strange M Bros</h2>
       </div>
-      <p data-en="Best Mario World 2026 adventure game of the year 2026! Crazy Mario Game and Themes with many worlds and maps. PC and Laptop only." data-nl="Beste WMWario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best WMWario World 2026 adventure game of the year 2026! Crazy Mario Game and Themes with many worlds and maps. PC and Laptop only.</p>
+      <p data-en="Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only." data-nl="Beste Mario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only.</p>
       <a href="https://www.smbgames.be/new-strange-mario-bros.php" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -330,7 +377,7 @@
         <i class="fas fa-gamepad"></i>
         <h2>Mario M Bros World 2</h2>
       </div>
-      <p data-en="Best Mario World 2026 adventure game of the year 2026! Crazy Mario Game and Themes with many worlds and maps. PC and Laptop only." data-nl="Beste WMWario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best WMWario World 2026 adventure game of the year 2026! Crazy Mario Game and Themes with many worlds and maps. PC and Laptop only.</p>
+      <p data-en="Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only." data-nl="Beste Mario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only.</p>
       <a href="https://www.smbgames.be/smb-part-2.php" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -340,7 +387,7 @@
         <i class="fas fa-star"></i>
         <h2>Mario Super M Allstars Edition</h2>
       </div>
-      <p data-en="Best Mario World 2026 adventure game of the year 2026! 5 Crazy Mario Games and Themes bundled together. PC and Laptop only." data-nl="Beste WMWario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best WMWario World 2026 adventure game of the year 2026! 5 Crazy Mario Games and Themes bundled together. PC and Laptop only.</p>
+      <p data-en="Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only." data-nl="Beste Mario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only.</p>
       <a href="https://www.smbgames.be/super-mario-all-stars.php" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -350,7 +397,7 @@
         <i class="fas fa-crown"></i>
         <h2>Mario Super M Princess Rescue</h2>
       </div>
-      <p data-en="Best Mario World 2026 adventure game of the year 2026! Crazy Mario Game and Themes with many worlds and maps. PC and Laptop only." data-nl="Beste WMWario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best WMWario World 2026 adventure game of the year 2026! Crazy Mario Game and Themes with many worlds and maps. PC and Laptop only.</p>
+      <p data-en="Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only." data-nl="Beste Mario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only.</p>
       <a href="https://www.smbgames.be/smw-princess-rescue.php" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -360,7 +407,7 @@
         <i class="fas fa-gamepad"></i>
         <h2>Mario Super M Land 2</h2>
       </div>
-      <p data-en="Best Mario World 2026 adventure game of the year 2026! Crazy Mario Game and Themes with many worlds and maps. PC and Laptop only." data-nl="Beste WMWario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best WMWario World 2026 adventure game of the year 2026! Crazy Mario Game and Themes with many worlds and maps. PC and Laptop only.</p>
+      <p data-en="Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only." data-nl="Beste Mario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only.</p>
       <a href="https://www.smbgames.be/super-mario-land-2-dx.php" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -370,7 +417,7 @@
         <i class="fas fa-gamepad"></i>
         <h2>Mario Super M Banzai World</h2>
       </div>
-      <p data-en="Best Mario World 2026 adventure game of the year 2026! Crazy Mario Game and Themes with many worlds and maps. PC and Laptop only." data-nl="Beste WMWario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best WMWario World 2026 adventure game of the year 2026! Crazy Mario Game and Themes with many worlds and maps. PC and Laptop only.</p>
+      <p data-en="Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only." data-nl="Beste Mario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only.</p>
       <a href="https://www.smbgames.be/banzai-mario-world.php" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -380,7 +427,7 @@
         <i class="fas fa-gamepad"></i>
         <h2>Mario Super M Land 1</h2>
       </div>
-      <p data-en="Best Mario World 2026 adventure game of the year 2026! Crazy Mario Game and Themes with many worlds and maps. PC and Laptop only." data-nl="Beste WMWario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best WMWario World 2026 adventure game of the year 2026! Crazy Mario Game and Themes with many worlds and maps. PC and Laptop only.</p>
+      <p data-en="Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only." data-nl="Beste Mario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only.</p>
       <a href="https://www.smbgames.be/super-mario-land-dx.php" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -390,7 +437,7 @@
         <i class="fas fa-hat-wizard"></i>
         <h2>Mario Happy World Fantasy</h2>
       </div>
-      <p data-en="Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only." data-nl="Beste WMWario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best WMWario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only.</p>
+      <p data-en="Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only." data-nl="Beste Mario World 2026 avonturengame van het jaar 2026! Met veel werelden en kaarten. Alleen voor PC en Laptop.">Best Mario World 2026 adventure game of the year 2026! With many worlds and maps. PC and Laptop only.</p>
       <a href="https://www.smbgames.be/super-mario-for-snes.php" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -400,7 +447,7 @@
         <i class="fas fa-mobile-alt"></i>
         <h2>Mario The Game</h2>
       </div>
-      <p data-en="Best adventure game of the year 2025-2026 on Android App." data-nl="Beste avonturengame van het jaar 2025-2026 op Android App.">Best adventure game of the year 2025-2026 on Android App.</p>
+      <p data-en="Best adventure game of the year 2025-2026 as an Android App." data-nl="Beste avonturengame van het jaar 2025-2026 op Android App.">Best adventure game of the year 2025-2026 as an Android App.</p>
       <a href="https://www.dropbox.com/scl/fi/kan1xfr4plcfy8flmnbmt/_Happy_Mario_19141767.apk?rlkey=pm42mvizbqckncrqc6dp18k4n&st=rou7d80m&dl=0" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -410,7 +457,7 @@
         <i class="fas fa-gamepad"></i>
         <h2>Mario Happy World 12</h2>
       </div>
-      <p data-en="Best Mario World adventure game of the year 2025-2026. PC and Laptop only." data-nl="Beste WMWario World avonturengame van het jaar 2025-2026. Alleen voor PC en Laptop.">Best WMWario World adventure game of the year 2025-2026. PC and Laptop only.</p>
+      <p data-en="Best Mario World adventure game of the year 2025-2026. PC and Laptop only." data-nl="Beste Mario World avonturengame van het jaar 2025-2026. Alleen voor PC en Laptop.">Best Mario World adventure game of the year 2025-2026. PC and Laptop only.</p>
       <a href="https://tylerreichle.github.io/mario_js/" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -420,7 +467,7 @@
         <i class="fas fa-gamepad"></i>
         <h2>Mario Happy World 11</h2>
       </div>
-      <p data-en="Best Mario 64 adventure game of the year 2025-2026 on PC and Laptop." data-nl="Beste WMWario 64 avonturengame van het jaar 2025-2026 op PC en Laptop.">Best WMWario 64 adventure game of the year 2025-2026 on PC and Laptop.</p>
+      <p data-en="Best Mario 64 adventure game of the year 2025-2026 on PC and Laptop." data-nl="Beste Mario 64 avonturengame van het jaar 2025-2026 op PC en Laptop.">Best Mario 64 adventure game of the year 2025-2026 on PC and Laptop.</p>
       <a href="https://manscod.github.io/other/sm64/" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -430,7 +477,7 @@
         <i class="fas fa-gamepad"></i>
         <h2>Mario Happy World 10</h2>
       </div>
-      <p data-en="Best adventure game of the year 2025-2026. Complete with many features. The game for young and old." data-nl="Beste avonturengame van het jaar 2025-2026. Compleet met veel functies. De game voor jong en oud.">Best adventure game of the year 2025-2026. Complete with many features. The game for young and old.</p>
+      <p data-en="Best adventure game of the year 2025-2026. Complete with lots of features. The game for young and old." data-nl="Beste avonturengame van het jaar 2025-2026. Compleet met veel functies. De game voor jong en oud.">Best adventure game of the year 2025-2026. Complete with lots of features. The game for young and old.</p>
       <a href="https://js-dos.com/mario/" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -440,7 +487,7 @@
         <i class="fas fa-gamepad"></i>
         <h2>Mario Happy World 9</h2>
       </div>
-      <p data-en="Best adventure game of the year 2025-2026. Complete with many features. The game for young and old." data-nl="Beste avonturengame van het jaar 2025-2026. Compleet met veel functies. De game voor jong en oud.">Best adventure game of the year 2025-2026. Complete with many features. The game for young and old.</p>
+      <p data-en="Best adventure game of the year 2025-2026. Complete with lots of features. The game for young and old." data-nl="Beste avonturengame van het jaar 2025-2026. Compleet met veel functies. De game voor jong en oud.">Best adventure game of the year 2025-2026. Complete with lots of features. The game for young and old.</p>
       <a href="https://openhtml5games.github.io/games-mirror/dist/mariohtml5/main.html" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -450,7 +497,7 @@
         <i class="fas fa-gamepad"></i>
         <h2>Mario Happy World 8</h2>
       </div>
-      <p data-en="Best adventure game of the year 2025-2026. Complete with many features. Android App &amp; PC/Laptop." data-nl="Beste avonturengame van het jaar 2025-2026. Compleet met veel functies. Android App &amp; PC/Laptop.">Best adventure game of the year 2025-2026. Complete with many features. Android App &amp; PC/Laptop.</p>
+      <p data-en="Best adventure game of the year 2025-2026. Complete with lots of features. Android App &amp; PC/Laptop." data-nl="Beste avonturengame van het jaar 2025-2026. Compleet met veel functies. Android App &amp; PC/Laptop.">Best adventure game of the year 2025-2026. Complete with lots of features. Android App &amp; PC/Laptop.</p>
       <a href="https://abelsoftware1233.github.io/WMWario-Happy-World-8/" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -460,7 +507,7 @@
         <i class="fas fa-brain"></i>
         <h2>Mario Happy World 6</h2>
       </div>
-      <p data-en="Best memory game of the year 2025-2026. Complete with many memory features. The game for young and old." data-nl="Beste memory game van het jaar 2025-2026. Compleet met veel memory-functies. De game voor jong en oud.">Best memory game of the year 2025-2026. Complete with many memory features. The game for young and old.</p>
+      <p data-en="Best memory game of the year 2025-2026. Complete with lots of memory features. The game for young and old." data-nl="Beste memory game van het jaar 2025-2026. Compleet met veel memory-functies. De game voor jong en oud.">Best memory game of the year 2025-2026. Complete with lots of memory features. The game for young and old.</p>
       <a href="https://www.dropbox.com/scl/fi/4wozjesimdqpsu5iu0pdt/11817_MarioMemory.apk?rlkey=eo2sozgcrocqdqy88xhz1tj7o&st=7q6bpbpc&dl=0" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -480,7 +527,7 @@
         <i class="fas fa-hammer"></i>
         <h2>Mario Happy World 3</h2>
       </div>
-      <p data-en="Best adventure game of the year 2025-2026 with levels and level editors, create your own levels. Android App &amp; PC/Laptop Webserver Game." data-nl="Beste avonturengame van het jaar 2025-2026 met levels en level-editors, maak je eigen levels. Android App &amp; PC/Laptop Webserver Game.">Best adventure game of the year 2025-2026 with levels and level editors, create your own levels. Android App &amp; PC/Laptop Webserver Game.</p>
+      <p data-en="Best adventure game of the year 2025-2026 with levels and level editors: make your own levels. Android App &amp; PC/Laptop Webserver Game." data-nl="Beste avonturengame van het jaar 2025-2026 met levels en level-editors, maak je eigen levels. Android App &amp; PC/Laptop Webserver Game.">Best adventure game of the year 2025-2026 with levels and level editors: make your own levels. Android App &amp; PC/Laptop Webserver Game.</p>
       <a href="https://www.dropbox.com/scl/fi/x52eqtgflyaazrgdrivw1/11814_MarioMaker.apk?rlkey=zj8vvrnra595fqhc62x4qrhxo&st=oh80fd4k&dl=0" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -490,7 +537,7 @@
         <i class="fas fa-gamepad"></i>
         <h2>Mario Happy World 2</h2>
       </div>
-      <p data-en="Best adventure game of the year 2025-2026 with levels and level editors, create your own levels. Android App &amp; PC/Laptop Webserver Game." data-nl="Beste avonturengame van het jaar 2025-2026 met levels en level-editors, maak je eigen levels. Android App &amp; PC/Laptop Webserver Game.">Best adventure game of the year 2025-2026 with levels and level editors, create your own levels. Android App &amp; PC/Laptop Webserver Game.</p>
+      <p data-en="Best adventure game of the year 2025-2026 with levels and level editors: make your own levels. Android App &amp; PC/Laptop Webserver Game." data-nl="Beste avonturengame van het jaar 2025-2026 met levels en level-editors, maak je eigen levels. Android App &amp; PC/Laptop Webserver Game.">Best adventure game of the year 2025-2026 with levels and level editors: make your own levels. Android App &amp; PC/Laptop Webserver Game.</p>
       <a href="https://www.dropbox.com/scl/fi/byynm5jk90n2vzqu7ng86/11815_MarioWorld.apk?rlkey=it3mmosp8muexzpa6blyq5bgm&st=t99suy1d&dl=0" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -500,7 +547,7 @@
         <i class="fas fa-chess-rook"></i>
         <h2>Mario Happy World 1</h2>
       </div>
-      <p data-en="Best adventure game of the year 2025-2026. Complete with many features. The game for young and old." data-nl="Beste avonturengame van het jaar 2025-2026. Compleet met veel functies. De game voor jong en oud.">Best adventure game of the year 2025-2026. Complete with many features. The game for young and old.</p>
+      <p data-en="Best adventure game of the year 2025-2026. Complete with lots of features. The game for young and old." data-nl="Beste avonturengame van het jaar 2025-2026. Compleet met veel functies. De game voor jong en oud.">Best adventure game of the year 2025-2026. Complete with lots of features. The game for young and old.</p>
       <a href="https://www.dropbox.com/scl/fi/p9ssn0f8ilz0ww6lb6ysh/11812_MarioCastle.apk?rlkey=mxoezkvht57jc1p3uxbcfztm3&st=q05uri66&dl=0" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -510,7 +557,7 @@
         <i class="fas fa-kiwi-bird"></i>
         <h2>Fluppy Burd Blocks</h2>
       </div>
-      <p data-en="The best old school classic from the 2010s, re-released in the year 2025!" data-nl="De beste oldschool klassieker uit de jaren 2010, opnieuw uitgebracht in 2025!">The best old school classic from the 2010s, re-released in the year 2025!</p>
+      <p data-en="The best old-school classic from the 2010s, re-released in 2025!" data-nl="De beste oldschool klassieker uit de jaren 2010, opnieuw uitgebracht in 2025!">The best old-school classic from the 2010s, re-released in 2025!</p>
       <a href="https://www.dropbox.com/scl/fi/40kn5utwu1p8ftkyrm4s2/_Fluppy_Burd_19061879.apk?rlkey=94owyg5u74a3pnc7nn8wyu7rn&st=nzhbql19&dl=0" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -518,9 +565,9 @@
       <span class="badge-role"><i class="fab fa-android"></i> ANDROID APP</span>
       <div class="card-header">
         <i class="fas fa-gem"></i>
-        <h2>Mario Crush Saga</h2>
+        <h2>WMWario Crush Saga</h2>
       </div>
-      <p data-en="Best puzzle game of the year 2025. With many possibilities and features. The game for young and old." data-nl="Beste puzzelgame van het jaar 2025. Met veel mogelijkheden en functies. De game voor jong en oud.">Best puzzle game of the year 2025. With many possibilities and features. The game for young and old.</p>
+      <p data-en="Best puzzle game of the year 2025. With lots of options and features. The game for young and old." data-nl="Beste puzzelgame van het jaar 2025. Met veel mogelijkheden en functies. De game voor jong en oud.">Best puzzle game of the year 2025. With lots of options and features. The game for young and old.</p>
       <a href="https://www.dropbox.com/scl/fi/47fcjs5boqiae3dgxwth2/_Mario_Crush_Saga_19141849.apk?rlkey=5aik55xeyiv8dc5i539b57ew9&st=8igejlvi&dl=0" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -540,7 +587,7 @@
         <i class="fas fa-bullseye"></i>
         <h2>YF Arrows</h2>
       </div>
-      <p data-en="Best arrow and bow game of the year 2025." data-nl="Beste pijl-en-boog game van het jaar 2025.">Best arrow and bow game of the year 2025.</p>
+      <p data-en="Best bow-and-arrow game of the year 2025." data-nl="Beste pijl-en-boog game van het jaar 2025.">Best bow-and-arrow game of the year 2025.</p>
       <a href="https://www.dropbox.com/scl/fi/fkq29r1nmnth4d09c1e8i/_YF_Arrows_19063837.apk?rlkey=z01n3iib6nw2i04p660r0opoq&st=058p9guv&dl=0" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -550,7 +597,7 @@
         <i class="fas fa-icons"></i>
         <h2>Slotmoji</h2>
       </div>
-      <p data-en="Best emoji game of the year 2026, full of funny emojis." data-nl="Beste gokgame van het jaar 2026, vol grappige emoji&#x27;s.">Best gamble game of the year 2026, full of funny emojis.</p>
+      <p data-en="Best emoji game of the year 2026, full of funny emojis." data-nl="Beste emoji van het jaar 2026, vol grappige emoji's.">Best emoji game of the year 2026, full of funny emojis.</p>
       <a href="https://www.dropbox.com/scl/fi/izywurlhbrvmcdzat6tpg/_SlotMoji_19141773.apk?rlkey=cqgzkldieeyg51au3u3qkcny6&st=4430u5pl&dl=0" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
     </div>
 
@@ -560,9 +607,11 @@
         <i class="fas fa-ship"></i>
         <h2>Flying Dutchman</h2>
       </div>
-      <p data-en="The most fun gold rush game of the year 2025-2026 with many power ups and other upgrades." data-nl="De leukste goudkoorts-game van het jaar 2025-2026 met veel power-ups en andere upgrades.">The most fun gold rush game of the year 2025-2026 with many power ups and other upgrades.</p>
+      <p data-en="The most fun gold-rush game of the year 2025-2026 with lots of power-ups and other upgrades." data-nl="De leukste goudkoorts-game van het jaar 2025-2026 met veel power-ups en andere upgrades.">The most fun gold-rush game of the year 2025-2026 with lots of power-ups and other upgrades.</p>
       <a href="https://www.dropbox.com/scl/fi/zdgqu2yma6ld1szvojqs7/_Flying_Dutchman_19177548.apk?rlkey=87y4e3yifn8wr9lsyc4plifw6&st=lretx7nw&dl=0" class="cta-btn" download><i class="fas fa-download"></i> Download</a>
-    </div>  </div> <!-- /page-grid -->
+    </div>
+
+  </div> <!-- /page-grid -->
 </div>
 
 <!-- ===== CHAT LAUNCHER ===== -->
@@ -573,25 +622,55 @@
 <!-- ===== CHAT CONTAINER ===== -->
 <div id="chat-container">
   <div id="chat-header">
-    <span><i class="fas fa-robot" style="margin-right: 0.4rem;"></i> <span data-en="AI Assistant" data-nl="AI-assistent">AI Assistant</span></span>
+    <span><i class="fas fa-robot" style="margin-right: 0.4rem;"></i> <span data-en="AI Assistant" data-nl="AI Assistent">AI Assistant</span></span>
     <button onclick="window.toggleChat()"><i class="fas fa-times" style="color:#0b0d10"></i></button>
   </div>
   <div class="chat-quick-buttons">
-    <button class="quick-btn" onclick="window.handleQuickReply('prices')">💸 <span data-en="Prices" data-nl="Prijzen">Prices</span></button>
-    <button class="quick-btn" onclick="window.handleQuickReply('payments')">💶 <span data-en="Payments" data-nl="Betalingen">Payments</span></button>
-    <button class="quick-btn" onclick="window.handleQuickReply('contact')">🧑‍💻 <span data-en="Contact" data-nl="Contact">Contact</span></button>
+    <button class="quick-btn" onclick="window.handleQuickReply('prices')" data-en="💸 Prices" data-nl="💸 Prijzen">💸 Prices</button>
+    <button class="quick-btn" onclick="window.handleQuickReply('payments')" data-en="💶 Payments" data-nl="💶 Betalingen">💶 Payments</button>
+    <button class="quick-btn" onclick="window.handleQuickReply('contact')" data-en="🧑‍💻 Contact" data-nl="🧑‍💻 Contact">🧑‍💻 Contact</button>
   </div>
   <div id="messages">
     <div class="msg bot-msg">
       <i class="fas fa-robot" style="margin-right: 0.3rem;"></i>
-      <span data-en="Welcome to Abelsoftware123 AI Assistant! How can I help you today?" data-nl="Welkom bij de Abelsoftware123 AI-assistent! Waarmee kan ik je vandaag helpen?">Welcome to Abelsoftware123 AI Assistant! How can I help you today?</span>
+      <span data-en="Welcome to Abelsoftware123 AI Assistant! How can I help you today?" data-nl="Welkom bij de Abelsoftware123 AI Assistent! Waarmee kan ik je vandaag helpen?">Welcome to Abelsoftware123 AI Assistant! How can I help you today?</span>
     </div>
   </div>
   <div id="input-area">
-    <input type="text" id="chat-input" data-en-placeholder="Ask something..." data-nl-placeholder="Vraag iets..." placeholder="Ask something..." onkeypress="if(event.key==='Enter') window.askBot()">
+    <input type="text" id="chat-input" data-en-placeholder="Ask something..." data-nl-placeholder="Stel een vraag..." placeholder="Ask something..." onkeypress="if(event.key==='Enter') window.askBot()">
     <button onclick="window.askBot()" data-en="Send" data-nl="Verstuur">Send</button>
   </div>
 </div>
+
+<script>
+  // ===== LANGUAGE SWITCH (EN = main, NL = second) =====
+  window.setLanguage = function(lang) {
+    if (lang !== 'en' && lang !== 'nl') lang = 'en';
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-en]').forEach(function(el) {
+      var txt = el.getAttribute('data-' + lang);
+      if (txt !== null) el.textContent = txt;
+    });
+
+    document.querySelectorAll('[data-en-placeholder]').forEach(function(el) {
+      var ph = el.getAttribute('data-' + lang + '-placeholder');
+      if (ph !== null) el.placeholder = ph;
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+
+    try { localStorage.setItem('abel_lang', lang); } catch (e) {}
+  };
+
+  (function initLanguage() {
+    var saved = 'en';
+    try { saved = localStorage.getItem('abel_lang') || 'en'; } catch (e) {}
+    window.setLanguage(saved);
+  })();
+</script>
 
 <script src="chatbot.js"></script>
 <script>
@@ -653,35 +732,6 @@
   };
 
   window.changeBotMode = (mode) => { if(echo) echo.mood = mode; };
-
-  // ===== LANGUAGE SWITCH (EN default / NL toggle) =====
-  window.setLang = function(lang) {
-      document.querySelectorAll('[data-en]').forEach(function(el) {
-          var text = lang === 'nl' ? el.getAttribute('data-nl') : el.getAttribute('data-en');
-          if (text !== null) {
-              if (el.tagName === 'TITLE') {
-                  document.title = text;
-              } else {
-                  el.textContent = text;
-              }
-          }
-      });
-      document.querySelectorAll('[data-en-placeholder]').forEach(function(el) {
-          var ph = lang === 'nl' ? el.getAttribute('data-nl-placeholder') : el.getAttribute('data-en-placeholder');
-          if (ph !== null) el.setAttribute('placeholder', ph);
-      });
-      document.querySelectorAll('.lang-btn').forEach(function(btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-      });
-      document.documentElement.setAttribute('lang', lang);
-      try { localStorage.setItem('site-lang', lang); } catch (e) {}
-  };
-
-  document.addEventListener('DOMContentLoaded', function() {
-      var saved = 'en';
-      try { saved = localStorage.getItem('site-lang') || 'en'; } catch (e) {}
-      window.setLang(saved);
-  });
 </script>
 
 </body>
