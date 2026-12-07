@@ -1,4 +1,4 @@
-Copyright 2026 abelsoftware123@ Company 
+Copyright 2027 abelsoftware123@ Company 
 
 Scripts are forbidden for outsiders.
 
